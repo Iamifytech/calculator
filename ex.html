@@ -1,0 +1,153 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+
+
+    <style>           
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calc {
+      background:whitesmoke;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 300px;
+    }
+
+    .calculate {
+      width: 100%;
+      height: 60px;
+      font-size: 24px;
+      text-align: right;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: none;
+      background: #f7f7f7;
+      border-radius: 10px;
+
+
+
+
+      
+    }
+
+    .top {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      height: 60px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    .operator {
+      background: #4f46e5;
+      color: white;
+    }
+
+    .number {
+      background: #e5e7eb;
+    }
+
+    .clear {
+      background: #ef4444;
+      color: white;
+      grid-column: span 2;
+    }
+
+    .Enter {
+      background: #22c55e;
+      color: white;
+      grid-column: span 2;
+    }
+    .input{
+        background-color: whitesmoke;
+    }
+  </style>
+</head>
+<body>
+    <div class="calc">
+        <input type="text" id="calculate" class="calculate" placeholder="enter number">
+    
+       <div class="top">
+        <button class="number" onclick="showNumber('7')">7</button>
+        <button class="number" onclick="showNumber('8')">8</button>
+        <button class="number" onclick="showNumber('9')">9</button>
+        <button class="operator" onclick="showOperator('/')">÷</button>
+           
+        <button class="number" onclick="showNumber('4')">4</button>
+        <button class="number" onclick="showNumber('5')">5</button>
+        <button class="number" onclick="showNumber('6')">6</button>
+        <button class="operator" onclick="showOperator('*')">x</button>
+
+       
+        <button class="number" onclick="showNumber('1')">1</button>
+        <button class="number" onclick="showNumber('2')">2</button>
+        <button class="number" onclick="showNumber('3')">3</button>
+        <button class="operator" onclick="showOperator('+')">+</button>
+
+        <button class="number" onclick="showNumber(0)">0</button>
+        <button class="operator" onclick="showOperator('-')">-</button>
+        <button class="clear" onclick="showClear()">CE</button>
+
+        <button class="Enter" onclick="showEnter()">=</button>
+      
+    
+    </div>
+
+    <script>
+        let calculate = document.getElementById("calculate");
+
+        function showNumber(number){
+         calculate.value += number;   
+        }
+
+
+        function showOperator(operator){
+            if (calculate.value === '') return;
+           const lastChar = calculate.value.slice(-1);
+            if (['+', '-', '*', '/'].includes(lastChar)) return;
+           calculate.value += operator;
+        }
+
+        function showClear(clear) {
+      calculate.value = '';
+        }
+        
+        function showEnter() {
+      try {
+        calculate.value = eval(calculate.value);
+      } catch {
+        calculate.value = 'Error';
+      }
+    }
+
+    </script>
+    
+    
+
+</body>
+</html>

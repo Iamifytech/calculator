@@ -1,0 +1,64 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>days</title>
+</head>
+<body>
+    <style>
+        body{
+            background-color: rgb(201, 177, 146);
+        }
+        .na{
+           
+                display: flex;
+                flex-direction: column;
+                background-color:black;
+                align-items: center;
+                margin: auto;
+                width: 300px;
+                margin-top:15%;
+                height: 200px;
+                border-radius: 10px;
+        }
+
+    </style>
+     <div class="na"> 
+        <h1 style="color: whitesmoke;">Days of the week</h1>
+    <input style="width: 60%;" type="text" id="days"  placeholder="type a number">
+    <br>
+    <button style="width: 40%;background-color: rgb(201, 177, 146);border: none;" onclick="showText()">check day</button>
+    <p style="color: white;" id="text"></p></div>
+    
+   
+</form>
+    
+
+
+
+    <script>
+        function showText(){
+            let days = document.getElementById("days").value;
+
+            if (days == 1){
+                result = "sunday"
+            }else if(days == 2){
+                result = "monday"
+            }else if(days == 3){
+                result ="tuesday"
+            }else if (days == 4){
+                result = "wednessday"
+            }else if(days  == 5){
+                result = "thursday"
+            }else if(days == 6){
+                result = "friday"
+            }else if (days== 7){
+                result = "saturday"
+            }else{
+                result = "invalid day number"
+            }
+                document.getElementById("text").textContent = result
+        }
+    </script>
+</body>
+</html>

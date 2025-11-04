@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <input type="text" id="score" placeholder="Inout your score">
+    <button onclick="showText()">Clcik me</button>
+    <p id="text"></p>
+
+    <script>
+        function showText(){
+            let score = document.getElementById("score").value;
+
+            if(score >= 75 && score <= 100){
+                result = "A"
+            } else if(score >= 60 && score < 75){
+                result = "B"
+            } else if (score >= 50 && score < 60){
+                result = "C"
+            } else if (score >= 40 && score < 50){
+                result = "D"
+            } else if (score >= 0 && score < 40){
+                result = "F"
+            } else {
+                result = "Input a number between 0 and 100"
+            }
+
+            document.getElementById("text").textContent = result
+        }
+    </script>
+</body>
+</html>

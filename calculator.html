@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>calculator</h3>
+    <input id="insert" type="text" placeholder="E.g 3+2">
+    <button onclick="calculate()">calculate</button>
+    <p id="result"></p>
+
+
+
+
+
+
+
+    <script>
+        function calculate(){
+            let input = document.getElementById("insert").value;
+
+
+            try{
+                result = eval(input)
+                document.getElementById("result").textContent = "answer:" + result
+            }
+            catch{
+                result = eval(input)
+                document.getElementById("result").textContent = "invalid result"
+
+            }
+        }
+    </script>
+
+</body>
+</html>

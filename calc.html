@@ -1,0 +1,59 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+</head>
+<body>
+    
+
+      <h1>calculator</h1>
+      <input type="text" id="num1" placeholder="enter first number">
+      <select  id="operator">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+      </select>
+      <input type="text" id="num2" placeholder="enter second number">
+      <button onclick="calculate()">enter</button>
+      <p id="result"></p>
+
+
+
+
+
+
+
+      <script>
+        function calculate(){
+            let num1 = parseFloat(document.getElementById("num1").value)
+            let num2 = parseFloat(document.getElementById("num2").value)
+            let operator = document.getElementById("operator").value
+
+         if(operator == "+"){
+            result = num1 + num2
+        }else if(operator == "-"){
+            result = num1 - num2
+        }else if (operator== "*"){
+            result = num1 * num2
+        }else if (operator == "/"){
+            if (num2 === 0){
+                result = "undefined"
+            }else{
+                result = num1/num2
+            }
+        } else{
+            result = "invalid number"
+        }
+
+        document.getElementById("result").textContent = "answer:" + result
+    }
+      </script>
+
+
+       
+
+
+</body>
+</html>
